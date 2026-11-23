@@ -1,0 +1,17 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="CssBrowserCompatibilityForProperties" enabled="true" level="WARNING" enabled_by_default="false">
+      <scope name="Project Files" level="WARNING" enabled="true">
+        <option name="myChromeVersion" value="109" />
+        <option name="myEdgeVersion" value="109" />
+        <option name="myFirefoxVersion" value="109" />
+        <option name="myCheckIE" value="false" />
+        <option name="myOperaVersion" value="94" />
+        <option name="mySafariVersion" value="16" />
+      </scope>
+      <option name="myChromeVersion" value="113" />
+      <option name="myCheckIE" value="false" />
+    </inspection_tool>
+  </profile>
+</component>
