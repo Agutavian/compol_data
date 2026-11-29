@@ -53,7 +53,7 @@ def get_three_charts():
         # print(data)
         data.index = pd.to_datetime(data.index)
         print(data.index)
-        ax.plot(data.index, data['E-Participation Index value'], marker='o', linestyle='-', color=value[1], label=key)
+        ax.plot(data.index, data['E-Government Development Index value'], marker='o', linestyle='-', color=value[1], label=key)
 
 
         ax.set_title(key)
@@ -66,28 +66,29 @@ def get_three_charts():
     plt.tight_layout()
     plt.show()
 
-def get_three_charts_plus_e_part():
+def get_three_charts_plus_e_gov():
     figs, axs = plt.subplots(nrows=3, sharex=True, sharey=True, figsize=(8, 10))
     index = 0
     for key, value in files.items():
         ax = axs[index]
 
         e_part_data = get_e_part_data(init_path + value[0])
+
         e_part_data.index = pd.to_datetime(e_part_data.index, format="%Y")
-
-
-        print(e_part_data)
-        ax_key = " E-Participation Index Value"
-        e_participation_plot = ax.plot(e_part_data.index, e_part_data['E-Participation Index value'], marker='o', linestyle='-', color='black', label=ax_key)
+        ax.set_ylim(0, 1)
+        ax_key = "E-Government Development Index"
+        e_participation_plot = ax.plot(e_part_data.index, e_part_data['E-Government Development Index value'], marker='o', linestyle='-', color='black', label=ax_key)
 
 
         # civil society data
         civil_society_data = get_civil_society_data(civil_society_index_path_init + files[key][0])
         # https://www.geeksforgeeks.org/python/matplotlib-axes-axes-twinx-in-python/
         axs_twin = ax.twinx()
-        axs_twin.set_ylabel("Civil Society Index")
+        axs_twin.set_ylabel("Civil Society Participation Index Score")
         axs_twin.set_ylim(0, 1)
-        label = " Civil Society Index"
+        civil_society_data = civil_society_data.sort_index().loc[:"1990"]
+        print("yo")
+        label = "Civil Society Index"
         voter_turnout_plot = axs_twin.plot(civil_society_data['Year'], civil_society_data['Civil society participation index'], marker='o', linestyle='-', color = value[1], label=label)
         # axs_twin.legend()
 
@@ -96,7 +97,7 @@ def get_three_charts_plus_e_part():
         # axs[index].set_ylim(20,100)
         # ax.yaxis.set_major_formatter(PercentFormatter(xmax=100))
 
-        ax.set_ylabel("E-Participation Index")
+        ax.set_ylabel("E-Government Development Index Score")
 
         # From https://stackoverflow.com/questions/5484922/secondary-axis-with-twinx-how-to-add-to-legend
         lns = e_participation_plot + voter_turnout_plot
@@ -105,34 +106,36 @@ def get_three_charts_plus_e_part():
 
         index += 1
 
-    figs.suptitle('E-Part./Civil Soc. Index in the Baltic States (2008-2021)', fontsize=15)
+    figs.suptitle('E-Gov./Civil Soc. Part. Index in the Baltic States (2003-2025)', fontsize=15)
     plt.tight_layout()
+    plt.savefig("graphs/egov_civilsoc_index.png", bbox_inches="tight", pad_inches=0.3, transparent=True)
     plt.show()
-    figs.savefig("graphs/epart_civilsoc_index.png", bbox_inches="tight", pad_inches=0.3, transparent=True)
 
 
 
 
-# def unified_line_chart():
-#     for key, value in files.items():
-#         data = get_e_part_data(init_path + value[0])
-#         # fig = data.plot.line(x='Date', y='Voter Turnout', axs=axs)
-#         # axs.plot(data['Date'], data['Voter Turnout'])
-#         print(data)
-#         plt.plot(data.index, data['E-Participation Index value'], linestyle='--', marker='o', color=value[1], label=key)
-#
-#
-#
-#     plt.ylabel('E-Government Development Index')
-#     plt.xlabel('Year')
-#     plt.title('Voter Turnout in the Baltic States')
-#
-#     plt.legend()
-#     # plt.ylim(30, 100)
-#     plt.show()
+def unified_line_chart():
+    fig, ax = plt.subplots()
+
+    for key, (filename, color) in files.items():
+        civil = get_civil_society_data(civil_society_index_path_init + filename)
+        civil = civil.sort_values('Year')
+
+        ax.plot(civil['Year'],
+                civil['Civil society participation index'],
+                marker='o', linestyle='-', color=color, label=key)
+
+    ax.set_xlabel('Year')
+    ax.set_ylabel('Civil Society Participation Index')
+    ax.set_ylim(.4, 1)
+    ax.set_title('Civil Society Participation Index in the Baltic States')
+    ax.legend()
+    plt.tight_layout()
+    plt.savefig("graphs/Civil Society in the Baltic States (1990-2024).png", bbox_inches="tight", pad_inches=0.3, transparent=True)
+    plt.show()
 
 
 
 def GetCivilSocietyGraphs():
     # unified_line_chart()
-    get_three_charts_plus_e_part()
+    get_three_charts_plus_e_gov()

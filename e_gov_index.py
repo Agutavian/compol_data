@@ -56,7 +56,7 @@ def get_three_charts():
         # print(data)
         data.index = pd.to_datetime(data.index)
         print(data.index)
-        ax.plot(data.index, data['E-Participation Index value'], marker='o', linestyle='-', color=value[1], label=key)
+        ax.plot(data.index, data['E-Government Development Index value'], marker='o', linestyle='-', color=value[1], label=key)
 
 
         ax.set_title(key)
@@ -66,7 +66,7 @@ def get_three_charts():
         # Because we want to merge the lithuania ones, just skip going to the next subplot (Which would cause an overflow anyways) if its lithuania
         if key != "Lithuania":
             index += 1
-    figs.suptitle('E-Participation Index by Baltic State', fontsize=20)
+    figs.suptitle('E-Government Index by Baltic State', fontsize=20)
     plt.xlabel('Year')
     plt.tight_layout()
     plt.show()
@@ -82,7 +82,7 @@ def get_three_charts_plus_turnout():
 
         print(data)
         ax_key = key + " Index Value"
-        e_participation_plot = ax.plot(data.index, data['E-Participation Index value'], marker='o', linestyle='-', color='black', label=ax_key)
+        e_participation_plot = ax.plot(data.index, data['E-Government Development Index value'], marker='o', linestyle='-', color='black', label=ax_key)
 
 
         # turnout data
@@ -121,7 +121,7 @@ def e_part_unified_line_chart():
         # fig = data.plot.line(x='Date', y='Voter Turnout', axs=axs)
         # axs.plot(data['Date'], data['Voter Turnout'])
         print(data)
-        plt.plot(data.index, data['E-Participation Index value'], linestyle='--', marker='o', color=value[1], label=key)
+        plt.plot(data.index, data['E-Government Development Index value'], linestyle='--', marker='o', color=value[1], label=key)
 
 
 
@@ -139,7 +139,7 @@ def e_part_unified_line_chart():
 
 
 
-def GetEPartIndexGraphs():
+def GetEGovIndex():
     e_part_unified_line_chart()
-    # get_three_charts()
-    # get_three_charts_plus_turnout()
+    get_three_charts()
+    get_three_charts_plus_turnout()
